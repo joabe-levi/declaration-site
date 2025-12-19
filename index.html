@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nosso Mundo 💙</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #020617;
+    }
+
+    .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Legenda (mensagens das fotos) */
+    #caption-text {
+      color: #f8fafc;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Ken Burns */
+    .kenburns {
+      animation: kenburns 18s ease-in-out forwards;
+    }
+
+    @keyframes kenburns {
+      0%   { transform: scale(1.0) translate(0, 0); }
+      50%  { transform: scale(1.06) translate(-1%, -1%); }
+      100% { transform: scale(1.04) translate(0, 0); }
+    }
+
+    /* Efeito final */
+    .final-frame {
+      animation: finalZoom 14s ease-in-out forwards;
+    }
+
+    @keyframes finalZoom {
+      from { transform: scale(1.05); filter: brightness(0.9); }
+      to { transform: scale(1.18); filter: brightness(1.05); }
+    }
+
+    /* Slideshow */
+    .slideshow-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0;
+      transition: opacity 2500ms ease-in-out;
+      will-change: opacity, transform;
+    }
+  </style>
+</head>
+
+<body class="bg-black text-gray-100 overflow-hidden">
+
+  <!-- OVERLAY INICIAL -->
+  <div
+    id="entry-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black transition-opacity duration-700"
+  >
+    <div class="text-center px-6">
+      <h1 class="font-heading text-3xl md:text-4xl text-cyan-400 mb-4">
+        Bem-vinda ao nosso mundo 💙
+      </h1>
+
+      <p class="text-gray-300 mb-8 max-w-md mx-auto text-sm md:text-base">
+        Feche os olhos por um instante…  
+        Quando estiver pronta:
+      </p>
+
+      <button
+        id="enter-btn"
+        class="relative px-8 py-3 border border-cyan-400 text-cyan-300 rounded-full
+               hover:bg-cyan-400 hover:text-black transition-all duration-300 tracking-[0.25em]"
+      >
+        Clica aqui
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDESHOW -->
+  <div id="slideshow" class="fixed inset-0 z-0 overflow-hidden bg-black">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/80"></div>
+  </div>
+
+  <!-- LEGENDA -->
+  <div id="caption-box" class="fixed bottom-0 left-0 right-0 z-20 px-4 pb-6">
+    <div class="mx-auto max-w-3xl bg-black/60 rounded-2xl px-5 py-4 backdrop-blur-md">
+      <p
+        id="caption-text"
+        class="font-heading text-base md:text-lg text-center leading-relaxed"
+      ></p>
+    </div>
+  </div>
+
+  <!-- MENSAGEM CENTRAL (SOME SOZINHA) -->
+  <main
+    id="central-message"
+    class="fixed inset-0 z-10 flex items-center justify-center px-4 pointer-events-none transition-opacity duration-1000"
+  >
+    <section
+      class="max-w-xl bg-black/55 border border-cyan-400/40 rounded-3xl
+             backdrop-blur-md p-6 md:p-10 text-center"
+    >
+      <h2 class="font-heading text-2xl md:text-3xl text-cyan-300 mb-4">
+        Você é o meu lugar favorito
+      </h2>
+
+      <p class="text-gray-200 text-sm md:text-base leading-relaxed">
+        Hoje não é sobre pressa.  
+        É sobre sentir… recordar… e sorrir. 💙
+      </p>
+    </section>
+  </main>
+
+  <!-- ÁUDIO LOCAL -->
+  <audio id="bg-music" src="static/mp3/sound.mp3" preload="auto"></audio>
+
+  <script>
+    /* ===== IMAGENS ===== */
+    const imageUrls = [
+      "static/img/01.jpeg",
+      "static/img/02.jpeg",
+      "static/img/03.jpeg",
+      "static/img/04.jpeg",
+      "static/img/05.jpeg",
+      "static/img/06.jpeg",
+      "static/img/07.jpeg",
+      "static/img/08.jpeg",
+      "static/img/09.jpeg"
+    ];
+
+    /* ===== LEGENDAS ===== */
+    const captions = [
+      "Nossa primeira viagem para Guaramiranga. Tudo começou ali, entre nossos risos, descobertas e liberdade. Foi ali que nos descobrimos como viajantes, vivendo nossa primeira experiência de autonomia. Foi um dos melhores momentos que tive com você.",
+
+      "Nossa primeira vez usando as camisas que quase se perderam. Mas quando Deus vai à frente, nada se perde — tudo se transforma. Fiquei imensamente feliz por receber esse presente. Obrigado, minha jovem.",
+
+      "Uma de nossas viagens novamente para Guaramiranga. Mais uma vez, a vida nos ensinou como é bom estar juntos. Ali percebi que, com você ao meu lado, tudo fica mais leve, mais simples e mais verdadeiro.",
+
+      "Só pra mostrar como a gente também é lindo mesmo fazendo careta. Amo-te de paixão!",
+
+      "Aqui é nosso segundo primeiro encontro. Admito que tive receio em deixar o carro lá embaixo novamente. Mas a memória que criamos juntos valeu cada segundo.",
+
+      "Pense numa vontade de estar no interior, deitado assim, com você ao meu lado.",
+
+      "E, ainda assim, não perdemos nosso jeito palhaço de ser. Isso aqui é elite tá!",
+
+      "Aqui não foi só uma foto bonita. Foi um momento silencioso de que tá com você é como estar em casa. Que venham mais casamentos assim para que a gente possa se vestir bem! ",
+
+      "E aqui fechamos com chave de ouro, porque você é, sem dúvida, a minha melhor parte. Obrigado por tudo que fez por mim neste ano. Foi apenas um ano, mas ao seu lado pareceu uma vida inteira… ou talvez dez. 💙"
+    ];
+
+    const slideshow = document.getElementById("slideshow");
+    const captionText = document.getElementById("caption-text");
+    const audio = document.getElementById("bg-music");
+    const centralMessage = document.getElementById("central-message");
+
+    const slides = [];
+    let current = 0;
+    const SLIDE_TIME = 7000;
+
+    function setupSlides() {
+      imageUrls.forEach(src => {
+        const img = new Image();
+        img.src = src;
+        img.className = "slideshow-image";
+        slideshow.appendChild(img);
+        slides.push(img);
+      });
+    }
+
+    function showSlide(index) {
+      slides.forEach(img => img.classList.remove("opacity-100", "kenburns", "final-frame"));
+
+      const img = slides[index];
+      img.classList.add("opacity-100");
+
+      if (index === slides.length - 1) {
+        img.classList.add("final-frame");
+      } else {
+        img.classList.add("kenburns");
+      }
+
+      captionText.innerText = captions[index];
+    }
+
+    function startSlideshow() {
+      showSlide(0);
+
+      const interval = setInterval(() => {
+        current++;
+        if (current >= slides.length) {
+          clearInterval(interval);
+          return;
+        }
+        showSlide(current);
+      }, SLIDE_TIME);
+    }
+
+    function playMusic() {
+      audio.volume = 0.75;
+      audio.play().catch(() => {});
+    }
+
+    document.getElementById("enter-btn").addEventListener("click", () => {
+      document.getElementById("entry-overlay").classList.add("opacity-0");
+      setTimeout(() => {
+        document.getElementById("entry-overlay").classList.add("hidden");
+      }, 800);
+
+      playMusic();
+      startSlideshow();
+
+      setTimeout(() => {
+        centralMessage.classList.add("opacity-0");
+      }, 8000);
+    });
+
+    document.addEventListener("DOMContentLoaded", setupSlides);
+  </script>
+
+</body>
+</html>
